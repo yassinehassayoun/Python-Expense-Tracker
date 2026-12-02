@@ -1,30 +1,32 @@
 
 expenses = []
 
+
 def add_expense():
-    description = input("Description : ")
-    amount = float(input("Montant : "))
-    expenses.append({
+    description = input("Expense description: ")
+    amount = float(input("Expense amount: "))
+
+    expense = {
         "description": description,
         "amount": amount
-    })
-    print("Depense ajoutee !")
+    }
+
+    expenses.append(expense)
+    print("Expense added successfully.")
 
 
 def show_expenses():
     if not expenses:
-        print("Aucune depense enregistree.")
+        print("No expenses recorded.")
         return
 
-    for number, expense in enumerate(expenses, start=1):
-        print(f"{number}. {expense['description']} - "
-              f"{expense['amount']:.2f}")
-
+    for expense in expenses:
+        print(f"{expense['description']}: {expense['amount']:.2f}")
 
 
 def show_total():
-    total = sum(item["amount"] for item in expenses)
-    print(f"Total : {total:.2f}")
+    total = sum(expense["amount"] for expense in expenses)
+    print(f"Total expenses: {total:.2f}")
 
 
 def show_average():
@@ -37,17 +39,24 @@ def show_average():
     print(f"Average expense: {average:.2f}")
 
 
+    total = sum(item["amount"] for item in expenses)
+    average = total / len(expenses)
+    print(f"Average expense: {average:.2f}")
+
+
+
 
 def main():
     while True:
-        print("\n===== SUIVI DES DEPENSES =====")
-        print("1. Ajouter une depense")
-        print("2. Afficher les depenses")
-        print("3. Afficher le total")
-        print("4. Quitter")
-        print("5. Show average")
+        print("\n===== EXPENSE TRACKER =====")
+        print("1. Add an expense")
+        print("2. View expenses")
+        print("3. Show total")
+        print("4. Exit")
+        print("5. Delete an expense")
+        print("6. Show average")
 
-        choice = input("Votre choix : ")
+        choice = input("Choose an option: ")
 
         if choice == "1":
             add_expense()
@@ -56,12 +65,15 @@ def main():
         elif choice == "3":
             show_total()
         elif choice == "4":
-            print("Au revoir !")
+            print("Goodbye!")
             break
         elif choice == "5":
+            delete_expense()
+        elif choice == "6":
             show_average()
         else:
-            print("Choix invalide.")
+            print("Invalid option.")
+
 
 if __name__ == "__main__":
     main()
